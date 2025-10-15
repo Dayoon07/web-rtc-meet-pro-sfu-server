@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: webrtc-sfu-server
+    env: node
+    region: oregon  # 또는 singapore (한국과 가까움)
+    plan: starter  # 무료 플랜, 또는 standard ($7/월)
+    buildCommand: cd sfu-server && npm install && npm run build
+    startCommand: cd sfu-server && node dist/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000  # Render는 내부적으로 PORT 환경변수 사용
+      - key: ANNOUNCED_IP
+        sync: false  # 대시보드에서 수동 설정
